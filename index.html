@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My To-Do List — a little daily planner</title>
+  <meta name="description" content="A cute little to-do list for your daily tasks. Add, edit, complete and delete tasks. Everything is saved in your browser." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c94b78'/%3E%3Cpath d='M32 50s-16-9.6-16-20.2C16 23.2 21.1 19 26 19c2.5 0 4.7 1.2 6 3 1.3-1.8 3.5-3 6-3 4.9 0 10 4.2 10 10.8C48 40.4 32 50 32 50Z' fill='%23ffe9f1'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <p class="eyebrow">
+        <svg class="eyebrow__heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 21s-7.6-4.7-9.8-9.2C.5 8.5 2.3 4.8 6 4.8c2 0 3.6 1.1 4.6 2.6.9-1.5 2.5-2.6 4.5-2.6 3.7 0 5.5 3.7 3.8 7C16.7 16.3 12 21 12 21Z" />
+        </svg>
+        daily focus
+      </p>
+
+      <div class="title-row">
+        <h1><span class="title-script">my</span> to-do list</h1>
+        <svg class="title-sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 1.8l2.3 7.9L22.2 12l-7.9 2.3L12 22.2l-2.3-7.9L1.8 12l7.9-2.3L12 1.8Z" fill="var(--yellow)" stroke="var(--accent)" stroke-width="1.2" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <p class="app__date">
+        <svg class="date-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 21s-7.6-4.7-9.8-9.2C.5 8.5 2.3 4.8 6 4.8c2 0 3.6 1.1 4.6 2.6.9-1.5 2.5-2.6 4.5-2.6 3.7 0 5.5 3.7 3.8 7C16.7 16.3 12 21 12 21Z" />
+        </svg>
+        <span id="today"></span>
+      </p>
+    </header>
+
+    <section class="card" aria-label="Task list">
+      <span class="washi" aria-hidden="true"></span>
+
+      <form class="composer" id="composer">
+        <label class="visually-hidden" for="taskInput">New task</label>
+        <input
+          class="composer__input"
+          id="taskInput"
+          name="task"
+          type="text"
+          placeholder="add a little task…"
+          autocomplete="off"
+          maxlength="160"
+          required
+        />
+        <button class="button button--primary" type="submit">
+          <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          add task
+        </button>
+      </form>
+
+      <div class="progress" aria-hidden="true">
+        <span class="progress__bar" id="progressBar"></span>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filters__button" type="button" data-filter="all" aria-pressed="true">
+            all <span class="pill" data-count="all">0</span>
+          </button>
+          <button class="filters__button" type="button" data-filter="active" aria-pressed="false">
+            to do <span class="pill" data-count="active">0</span>
+          </button>
+          <button class="filters__button" type="button" data-filter="completed" aria-pressed="false">
+            done <span class="pill" data-count="completed">0</span>
+          </button>
+        </div>
+        <p class="summary" id="summary" role="status" aria-live="polite">a fresh start</p>
+      </div>
+
+      <ul class="tasks" id="taskList"></ul>
+
+      <div class="empty" id="emptyState" hidden>
+        <svg class="empty__art" viewBox="0 0 140 130" fill="none" aria-hidden="true" focusable="false">
+          <circle cx="70" cy="66" r="54" fill="var(--accent-soft)" />
+          <path d="M70 23.5 79.6 44.4l22.9 3.1-16.6 16 4.1 22.8L70 75.6 50 86.3l4.1-22.8-16.6-16 22.9-3.1L70 23.5Z" fill="var(--yellow)" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" />
+          <circle cx="62" cy="57" r="2.8" fill="#4B3546" />
+          <circle cx="78" cy="57" r="2.8" fill="#4B3546" />
+          <path d="M64 66c1.9 2.3 3.9 3.4 6 3.4s4.1-1.1 6-3.4" stroke="#4B3546" stroke-width="2.4" stroke-linecap="round" />
+          <ellipse cx="53.5" cy="63.5" rx="4.4" ry="2.7" fill="#F79DBB" opacity=".85" />
+          <ellipse cx="86.5" cy="63.5" rx="4.4" ry="2.7" fill="#F79DBB" opacity=".85" />
+          <path d="M31 30l1.8 4.5 4.5 1.5-4.5 1.8L31 42.3l-1.8-4.5L24.7 36l4.5-1.5L31 30Z" fill="var(--lilac)" />
+          <path d="M109 76l1.5 3.8 3.8 1.5-3.8 1.5-1.5 3.8-1.5-3.8-3.8-1.5 3.8-1.5L109 76Z" fill="#F49AB9" />
+          <circle cx="109" cy="31" r="4" fill="var(--mint)" />
+          <path d="M25 84c3.3 0 5.5 2.2 5.5 5.5" stroke="#F4A3BE" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+        <p class="empty__title" id="emptyTitle">A fresh little page</p>
+        <p class="empty__text" id="emptyText">Add your first task above — future you will thank you.</p>
+      </div>
+
+      <footer class="card__footer">
+        <p class="left-count" id="itemsLeft">nothing here yet</p>
+        <button class="button button--ghost" id="clearCompleted" type="button" hidden>clear completed</button>
+      </footer>
+    </section>
+
+    <p class="note">
+      <svg class="note__heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 21s-7.6-4.7-9.8-9.2C.5 8.5 2.3 4.8 6 4.8c2 0 3.6 1.1 4.6 2.6.9-1.5 2.5-2.6 4.5-2.6 3.7 0 5.5 3.7 3.8 7C16.7 16.3 12 21 12 21Z" />
+      </svg>
+      saved with love, right here in your browser
+    </p>
+  </main>
+
+  <template id="taskTemplate">
+    <li class="task">
+      <label class="task__check">
+        <input class="task__toggle" type="checkbox" />
+        <svg class="task__heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="task__heart-shape" d="M12 20.7l-1.3-1.2C5.4 14.9 2 11.8 2 8.1 2 5.1 4.4 2.8 7.4 2.8c1.7 0 3.4.8 4.6 2.2 1.2-1.4 2.9-2.2 4.6-2.2 3 0 5.4 2.3 5.4 5.3 0 3.7-3.4 6.8-8.7 11.4L12 20.7z" />
+          <path class="task__heart-check" d="m8.2 11.9 2.5 2.5 5.1-5.3" />
+        </svg>
+      </label>
+      <div class="task__body">
+        <span class="task__text"></span>
+      </div>
+      <div class="task__actions">
+        <button class="icon-button task__edit" type="button" title="Edit task">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+        </button>
+        <button class="icon-button icon-button--danger task__delete" type="button" title="Delete task">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M3 6h18" />
+            <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+          </svg>
+        </button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
